@@ -88,6 +88,7 @@ Midnight navy, pearl, lavender, aqua, Crosbie pink and yellow, and champagne gol
 - **Giovanni Diodati:** `#a94f66`, `#f3cada`
 
 Learning and Scripture cards reveal a soft ribbon-inspired glow and gold-edged accent on hover; Scripture links offer the same treatment on keyboard focus. Reduced-motion settings remove the card lift.
+Scripture cards link to their passages across the whole card. Contact cards are also fully clickable, and navigation, founder, social, and footer links have gilded hover and keyboard-focus accents.
 
 ## Automated checks
 

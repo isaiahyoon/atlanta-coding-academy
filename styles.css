@@ -184,7 +184,8 @@ summary:focus-visible {
   transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 
-.header-connect:hover {
+.header-connect:hover,
+.header-connect:focus-visible {
   border-color: var(--gold);
   color: #fff;
   background: var(--navy);
@@ -851,6 +852,14 @@ h2 {
   }
 }
 
+:is(.scripture-passage-card, .atlanta-verse, .scripture-card) figcaption a::after,
+.founder-verse-link::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+}
+
 .founder-section {
   padding: 88px 0;
   color: #eaf3f2;
@@ -1339,6 +1348,167 @@ h2 {
   letter-spacing: .04em;
 }
 
+/* Link treatments leave the existing Scripture card artwork untouched. */
+.brand,
+.primary-nav a,
+.language-switch,
+.footer-brand,
+.footer-top {
+  transition: color .25s ease, text-decoration-color .25s ease, transform .25s ease, filter .25s ease;
+}
+
+:is(.brand, .primary-nav a, .language-switch, .footer-brand, .footer-top):focus-visible {
+  color: #806334;
+  text-decoration-color: #b28a58;
+}
+
+:is(.footer-brand, .footer-top):focus-visible {
+  color: #fff1bd;
+  outline-color: #e8cc8d;
+}
+
+.header-connect:focus-visible,
+.button-dark:focus-visible {
+  box-shadow: 0 0 0 3px rgba(178, 138, 88, .45);
+}
+
+.founder-copy p a {
+  text-decoration-color: rgba(232, 204, 141, .55);
+  text-decoration-thickness: 1px;
+  transition: color .25s ease, text-decoration-color .25s ease, text-shadow .25s ease;
+}
+
+.founder-copy p a:focus-visible {
+  color: #fff1bd;
+  text-decoration-color: #e8cc8d;
+  text-shadow: 0 0 14px rgba(232, 204, 141, .3);
+  outline-color: #e8cc8d;
+}
+
+.founder-link {
+  transition: color .25s ease, text-decoration-color .25s ease, transform .25s ease;
+}
+
+.founder-link .icon-arrow,
+.contact-social .icon-arrow,
+.contact-social .icon-instagram {
+  transition: color .25s ease, transform .25s ease, filter .25s ease;
+}
+
+.founder-link:focus-visible {
+  color: #fff1bd;
+  text-decoration-color: #e8cc8d;
+  transform: translateY(-2px);
+  outline-color: #e8cc8d;
+}
+
+.founder-link:focus-visible .icon-arrow,
+.contact-social a:focus-visible .icon-arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-social a {
+  border-radius: 6px;
+  text-decoration-color: rgba(146, 115, 68, .55);
+  transition: color .25s ease, text-decoration-color .25s ease, transform .25s ease, filter .25s ease;
+}
+
+.contact-social a:focus-visible {
+  color: #705026;
+  text-decoration-color: #b28a58;
+  transform: translateY(-3px);
+}
+
+.contact-social a:focus-visible .icon-instagram {
+  color: #927344;
+  filter: drop-shadow(0 3px 4px rgba(178, 138, 88, .3));
+}
+
+.contact-option::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 232, 173, .35) 50%, transparent 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-100%);
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1), opacity .25s ease;
+}
+
+.contact-option:focus-visible::after {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+.contact-option .icon-contact {
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.contact-option:focus-visible .icon-contact {
+  border-color: #d7b777;
+  box-shadow: 0 0 0 4px rgba(232, 204, 141, .16);
+  transform: rotate(-6deg);
+}
+
+@media (hover: hover) {
+  :is(.header-connect, .button-dark):hover {
+    box-shadow: 0 5px 16px rgba(146, 115, 68, .3);
+  }
+
+  :is(.brand, .primary-nav a, .language-switch):hover {
+    color: #806334;
+    text-decoration-color: #b28a58;
+    transform: translateY(-2px);
+  }
+
+  :is(.footer-brand, .footer-top):hover {
+    color: #fff1bd;
+    filter: drop-shadow(0 3px 6px rgba(232, 204, 141, .3));
+    transform: translateY(-2px);
+  }
+
+  .founder-copy p a:hover {
+    color: #fff1bd;
+    text-decoration-color: #e8cc8d;
+    text-shadow: 0 0 14px rgba(232, 204, 141, .3);
+  }
+
+  .founder-link:hover {
+    color: #fff1bd;
+    text-decoration-color: #e8cc8d;
+    transform: translateY(-2px);
+  }
+
+  .founder-link:hover .icon-arrow,
+  .contact-social a:hover .icon-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .contact-social a:hover {
+    color: #705026;
+    text-decoration-color: #b28a58;
+    transform: translateY(-3px);
+  }
+
+  .contact-social a:hover .icon-instagram {
+    color: #927344;
+    filter: drop-shadow(0 3px 4px rgba(178, 138, 88, .3));
+    transform: rotate(-8deg);
+  }
+
+  .contact-option:hover::after {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+
+  .contact-option:hover .icon-contact {
+    border-color: #d7b777;
+    box-shadow: 0 0 0 4px rgba(232, 204, 141, .16);
+    transform: rotate(-6deg);
+  }
+}
+
 @media (max-width: 960px) {
   .shell {
     width: min(100% - 48px, 1200px);
@@ -1656,6 +1826,17 @@ h2 {
   }
 
   :is(.learning-card, .scripture-passage-card, .atlanta-verse, .scripture-card) {
+    transform: none;
+  }
+
+  :is(.brand, .primary-nav a, .language-switch, .button-dark, .footer-brand, .footer-top,
+      .founder-link, .contact-social a, .contact-option):is(:hover, :focus-visible),
+  :is(.founder-link, .contact-social a, .contact-option):is(:hover, :focus-visible) :is(.icon-arrow, .icon-instagram, .icon-contact) {
+    transform: none;
+  }
+
+  .contact-option:is(:hover, :focus-visible)::after {
+    opacity: .5;
     transform: none;
   }
 

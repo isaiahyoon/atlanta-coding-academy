@@ -193,14 +193,52 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("Classes have not yet begun, and enrollment is not yet open.", text)
         self.assertIn("Scholarships are a future goal and are not yet available.", text)
 
-    def test_contact_has_one_email_link_with_address_as_label(self):
-        links = [
-            link for link in self.parser.links
-            if link["attrs"].get("href") == "mailto:isaiahyoon22@gmail.com"
+    def test_contact_offers_email_and_sms_links(self):
+        links_by_href = {
+            link["attrs"].get("href"): link
+            for link in self.parser.links
+            if link["attrs"].get("href") in {
+                "mailto:isaiahyoon22@gmail.com",
+                "sms:+13237748524",
+            }
+        }
+        self.assertEqual(set(links_by_href), {
+            "mailto:isaiahyoon22@gmail.com",
+            "sms:+13237748524",
+        })
+        self.assertIn("Email Isaiah", normalize(links_by_href["mailto:isaiahyoon22@gmail.com"]["parts"]))
+        self.assertIn("isaiahyoon22@gmail.com", normalize(links_by_href["mailto:isaiahyoon22@gmail.com"]["parts"]))
+        self.assertIn("Text Isaiah", normalize(links_by_href["sms:+13237748524"]["parts"]))
+        self.assertIn("+1 (323) 774-8524", normalize(links_by_href["sms:+13237748524"]["parts"]))
+
+    def test_contact_includes_personal_and_project_instagram_links(self):
+        expected = {
+            "https://instagram.com/isaiahyoon": ("Isaiah on Instagram, @isaiahyoon", "@isaiahyoon"),
+            "https://instagram.com/theamazingwordapp": (
+                "The Amazing Word on Instagram, @theamazingwordapp",
+                "@theamazingwordapp",
+            ),
+        }
+        for href, (label, handle) in expected.items():
+            links = [
+                link for link in self.parser.links
+                if link["attrs"].get("href") == href
+            ]
+            self.assertEqual(len(links), 1)
+            self.assertEqual(links[0]["attrs"].get("target"), "_blank")
+            self.assertTrue({"noopener", "noreferrer"} <= set(links[0]["attrs"].get("rel", "").split()))
+            self.assertEqual(links[0]["attrs"].get("aria-label"), label)
+            self.assertIn(handle, normalize(links[0]["parts"]))
+        instagram_order = [
+            link["attrs"].get("href")
+            for link in self.parser.links
+            if link["attrs"].get("href", "").startswith("https://instagram.com/")
         ]
-        self.assertEqual(len(links), 1)
-        self.assertEqual(normalize(links[0]["parts"]), "isaiahyoon22@gmail.com")
-        self.assertIn("button", links[0]["attrs"].get("class", "").split())
+        self.assertEqual(instagram_order, [
+            "https://instagram.com/atlantacodingacademy",
+            "https://instagram.com/theamazingwordapp",
+            "https://instagram.com/isaiahyoon",
+        ])
 
     def test_korean_switch_and_disclosures(self):
         switch = [
@@ -216,6 +254,8 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("수업은 아직 시작되지 않았으며 등록도 열리지 않았습니다.", korean)
         self.assertIn("장학금은 앞으로의 목표이며 아직 제공되지 않습니다.", korean)
         self.assertIn("한국어 수업이나 한국어 지원의 제공을 의미하지 않습니다.", korean)
+        self.assertIn("번호로 이사야에게 문자하기", korean)
+        self.assertIn("주소로 이사야에게 이메일 보내기", korean)
 
     def test_korean_scripture_labels_cover_current_passages(self):
         korean = (ROOT / "assets" / "ko.js").read_text(encoding="utf-8")

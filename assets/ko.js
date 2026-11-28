@@ -27,6 +27,10 @@ if (isKorean) {
   document.querySelector('.brand').setAttribute('aria-label', '애틀랜타 코딩 아카데미 홈');
   document.querySelector('.primary-nav').setAttribute('aria-label', '주 메뉴');
   document.querySelector('.hero-art img').alt = '나무 사이로 보이는 노을 속 애틀랜타 스카이라인과 녹지 산책로를 걷는 사람들.';
+  document.querySelector('.contact-option-text').setAttribute('aria-label', '+1 (323) 774-8524 번호로 이사야에게 문자하기');
+  document.querySelector('.contact-option-email').setAttribute('aria-label', 'isaiahyoon22@gmail.com 주소로 이사야에게 이메일 보내기');
+  document.querySelector('.contact-social-links a[href="https://instagram.com/isaiahyoon"]').setAttribute('aria-label', 'Instagram의 이사야, @isaiahyoon');
+  document.querySelector('.contact-social-links a[href="https://instagram.com/theamazingwordapp"]').setAttribute('aria-label', 'Instagram의 놀라운 말씀, @theamazingwordapp');
 
   const content = {
     '.skip-link': '본문으로 건너뛰기',
@@ -87,7 +91,13 @@ if (isKorean) {
     '.contact-content > .eyebrow': '연락하기',
     '#contact-title': '<em>이사야에게</em> 연락하세요.',
     '.contact-content > p:not(.eyebrow)': '코딩을 배우거나 멘토링을 제공하거나 아카데미와 협력하기를 바라신다면 이사야에게 연락해 주세요.',
-    '.contact-social .eyebrow': '여정을 함께해 주세요',
+    '.contact-option-text .contact-option-kicker': '빠르게 연락하기',
+    '.contact-option-text .contact-option-title': '이사야에게 문자하기',
+    '.contact-option-text .contact-option-action': '메시지 작성하기',
+    '.contact-option-email .contact-option-kicker': '나눌 이야기가 더 있나요?',
+    '.contact-option-email .contact-option-title': '이사야에게 이메일 보내기',
+    '.contact-option-email .contact-option-action': '이메일 작성하기',
+    '.contact-social .eyebrow': '인스타그램에서 만나요',
     '.footer-top': '맨 위로',
     '.footer-bottom span': 'Copyright © 2026 Isaiah Yoon. All rights reserved.'
   };
